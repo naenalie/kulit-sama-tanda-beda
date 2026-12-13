@@ -95,7 +95,7 @@ function renderAll() {
 
 // --- "where to look" table
 const HEAT_REGIONS = ['kulit', 'bibir', 'sklera', 'konj', 'kuku', 'telapak'];
-$('#o-vis').textContent = fmt(VIS.tampak);
+$('#o-vis').textContent = VIS.tampak.toFixed(2).replace('.', ',');
 function renderHeat() {
   const isNormal = Object.keys(NORMAL).every(k => S.state[k] === NORMAL[k]);
   const swatches = [...document.querySelectorAll('#tones button')].map(b => b.style.background);
