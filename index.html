@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulit Sama, Tanda Beda: simulator tanda klinis di berbagai warna kulit</title>
+<meta name="description" content="Simulator untuk mahasiswa keperawatan: pucat, kuning dan kebiruan pada 10 warna kulit, dihitung dari model fisika kulit (melanin, hemoglobin, bilirubin).">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>Kulit Sama, Tanda Beda</h1>
+  <p class="lead">Pucat, kuning dan kebiruan pada kulit terang sampai gelap. Warna dihitung dari cara cahaya diserap melanin, hemoglobin dan bilirubin di dalam kulit, bukan dari foto.</p>
+  <p class="note">Alat belajar untuk mahasiswa keperawatan. Bukan alat diagnosis dan bukan alat kesehatan.</p>
+</header>
+
+<main>
+<section id="simulator" aria-labelledby="h-sim">
+  <h2 id="h-sim">Simulator</h2>
+  <div class="sim">
+    <form class="controls" id="controls" onsubmit="return false">
+      <fieldset>
+        <legend>Warna kulit <span class="sub">(skala Monk 1 sampai 10)</span></legend>
+        <div class="tones" id="tones"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Kondisi</legend>
+        <div class="presets" id="presets">
+          <button type="button" data-preset="normal">Normal</button>
+          <button type="button" data-preset="pucat">Pucat</button>
+          <button type="button" data-preset="ikterus">Ikterus</button>
+          <button type="button" data-preset="sianosis">Sianosis</button>
+          <button type="button" data-preset="merah">Kemerahan</button>
+        </div>
+        <label class="slider"><span>Hemoglobin <output id="o-hb"></output></span>
+          <input type="range" id="hb" min="4" max="16" step="0.5"></label>
+        <label class="slider"><span>SpO<sub>2</sub> <output id="o-spo2"></output></span>
+          <input type="range" id="spo2" min="55" max="100" step="1"></label>
+        <label class="slider"><span>Bilirubin serum <output id="o-bili"></output></span>
+          <input type="range" id="bili" min="0.3" max="25" step="0.1"></label>
+        <label class="slider"><span>Aliran darah kulit <output id="o-flow"></output></span>
+          <input type="range" id="flow" min="0.5" max="4" step="0.1"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Cahaya ruangan</legend>
+        <div class="lights" id="lights">
+          <label><input type="radio" name="illum" value="D65" checked> Cahaya siang (jendela)</label>
+          <label><input type="radio" name="illum" value="LED"> Lampu LED putih</label>
+          <label><input type="radio" name="illum" value="TL"> Lampu neon (TL)</label>
+          <label><input type="radio" name="illum" value="A"> Lampu pijar kuning</label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="compare" checked> Bandingkan dengan keadaan normal pasien yang sama (kiri: normal, kanan: sekarang)</label>
+    </form>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section id="lihat" aria-labelledby="h-lihat">
+  <h2 id="h-lihat">Lihat di mana?</h2>
+  <p class="intro">Seberapa beda warnanya dibanding normal, untuk kondisi yang sedang dipilih, di tiap bagian tubuh dan tiap warna kulit. Angka adalah selisih warna &Delta;E<sub>00</sub>. Kotak bertanda titik sudah cukup besar untuk terlihat (&ge; <span id="o-vis"></span>).</p>
+  <p class="summary" id="summary"></p>
+  <div class="tablewrap"><table class="heat" id="heat"></table></div>
+</section>
+
+<section id="kuis" aria-labelledby="h-kuis">
+  <h2 id="h-kuis">Kuis</h2>
+  <p class="intro">Lima bagian tubuh dari satu pasien, tanpa pembanding. Apa kondisinya?</p>
+  <div class="quiz">
+    <p class="qmeta" id="qmeta"></p>
+    <div class="qtiles" id="qtiles"></div>
+    <div class="answers" id="answers">
+      <button type="button" data-a="normal">Normal</button>
+      <button type="button" data-a="pucat">Pucat</button>
+      <button type="button" data-a="ikterus">Ikterus</button>
+      <button type="button" data-a="sianosis">Sianosis</button>
+    </div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <p class="score"><span id="score">0 dari 0 benar</span> <button type="button" id="next">Soal berikutnya</button></p>
+  </div>
+</section>
+
+<section id="cara" aria-labelledby="h-cara">
+  <h2 id="h-cara">Cara kerjanya</h2>
+  <ol class="how">
+    <li>Kulit dimodelkan dua lapis: epidermis berisi melanin, dermis berisi darah dan bilirubin. Untuk tiap panjang gelombang 380 sampai 780 nm dihitung berapa cahaya yang dipantulkan (model Kubelka-Munk).</li>
+    <li>Pantulan itu dikalikan spektrum lampu yang dipilih dan kepekaan mata manusia (CIE 1931), lalu diubah jadi warna layar.</li>
+    <li>Sepuluh warna kulit dicocokkan ke skala Monk. Semua pasien punya fisiologi yang sama, hanya melaninnya yang beda.</li>
+    <li>Hanya dua angka yang disetel ke pengamatan klinis pada kulit terang: bibir tampak kebiruan pada SpO<sub>2</sub> 80% dan sklera tampak kuning pada bilirubin 3 mg/dL. Semua hasil untuk kulit lebih gelap adalah perkiraan model, bukan disetel.</li>
+  </ol>
+  <p class="credits">Sumber data: skala warna kulit Monk (Ellis Monk, Google, CC BY 4.0); koefisien hemoglobin dari S. Prahl (omlc.org); sifat optik kulit dari S. Jacques (2013); fungsi warna CIE. Kode dan penjelasan lengkap: <a href="https://github.com/naenalie/kulit-sama-tanda-beda">github.com/naenalie/kulit-sama-tanda-beda</a>.</p>
+</section>
+</main>
+
+<a class="wm" href="https://github.com/naenalie" aria-label="naenalie di GitHub">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+  
+  <g stroke="#2b2b33" stroke-width="2.5" stroke-linejoin="round">
+    <circle class="k-ear" cx="13" cy="22" r="11" fill="#a9adb8"/>
+    <circle class="k-ear" cx="51" cy="22" r="11" fill="#a9adb8"/>
+    <circle class="k-ear-in" cx="14" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+    <circle class="k-ear-in" cx="50" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+    <ellipse class="k-head" cx="32" cy="36" rx="20" ry="18" fill="#c4c7d0"/>
+  </g>
+  <ellipse class="k-nose" cx="32" cy="38" rx="6" ry="7.5" fill="#2b2b33"/>
+  <ellipse cx="30" cy="35" rx="1.6" ry="2.2" fill="#ffffff" opacity=".7"/>
+  <circle class="k-eye" cx="22.5" cy="33" r="2.4" fill="#2b2b33"/>
+  <circle class="k-eye" cx="41.5" cy="33" r="2.4" fill="#2b2b33"/>
+  <ellipse class="k-cheek" cx="19" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+  <ellipse class="k-cheek" cx="45" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+  <path d="M29 47.5q3 2.4 6 0" fill="none" stroke="#2b2b33" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<span>naenalie</span></a>
+
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

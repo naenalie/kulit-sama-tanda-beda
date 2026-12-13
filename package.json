@@ -1,0 +1,13 @@
+{
+  "name": "kulit-sama-tanda-beda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Physically based simulator of pallor, cyanosis, jaundice and redness across ten skin tones, for nursing students.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "eval": "node tools/eval.mjs",
+    "fit": "node tools/fit-tones.mjs"
+  },
+  "license": "MIT"
+}

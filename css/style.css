@@ -1,0 +1,112 @@
+/* Plain, temporary look until the design reference arrives. */
+:root {
+  --paper: #faf8f4;
+  --ink: #1b1b1f;
+  --muted: #5d5b57;
+  --rule: #1b1b1f;
+  --accent: #293379;
+  --mark: #b81817;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 .4rem; }
+h2 { font-size: 1.6rem; margin: 0 0 .6rem; }
+a { color: var(--accent); }
+sub { font-size: .7em; }
+
+.top, main > section { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.top { padding-top: 36px; padding-bottom: 24px; border-bottom: 2px solid var(--rule); }
+.lead { font-size: 1.12rem; max-width: 62ch; margin: 0 0 .5rem; }
+.note { color: var(--mark); margin: 0; font-weight: 600; }
+main > section { padding-top: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.intro { max-width: 70ch; color: var(--muted); margin-top: 0; }
+
+/* simulator */
+.sim { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+.controls fieldset { border: 0; border-top: 1px solid var(--rule); margin: 0 0 14px; padding: 10px 0 0; }
+.controls legend { font-weight: 700; padding: 0 6px 0 0; }
+.sub { font-weight: 400; color: var(--muted); font-size: .9em; }
+.tones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+.tones button {
+  height: 44px; border: 1px solid var(--ink); border-radius: 0; cursor: pointer;
+  font: 600 .85rem system-ui, sans-serif; display: flex; align-items: flex-end; justify-content: flex-start; padding: 3px 5px;
+}
+.tones button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.presets button, .answers button, #next {
+  font: inherit; font-size: .95rem; padding: 6px 12px; background: transparent; color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 0; cursor: pointer;
+}
+.presets button[aria-pressed="true"], .answers button.dipilih { background: var(--ink); color: var(--paper); }
+.slider { display: block; margin: 8px 0; }
+.slider span { display: flex; justify-content: space-between; font-size: .95rem; }
+.slider output { font-variant-numeric: tabular-nums; font-weight: 600; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.lights label, .check { display: block; margin: 4px 0; font-size: .95rem; }
+.check { margin-top: 4px; }
+input[type=radio], input[type=checkbox] { accent-color: var(--accent); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px 18px; }
+.tile h3 { font-size: 1rem; margin: 0 0 6px; }
+.frame { position: relative; border: 1px solid var(--ink); line-height: 0; }
+.frame canvas { width: 100%; height: auto; display: block; image-rendering: auto; }
+.frame .split { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px solid #fff; mix-blend-mode: difference; }
+.frame .tag { position: absolute; top: 6px; font: 600 11px/1 system-ui, sans-serif; background: var(--paper); color: var(--ink); padding: 3px 5px; }
+.frame .tag.l { left: 6px; } .frame .tag.r { right: 6px; }
+.readout { list-style: none; margin: 8px 0 0; padding: 0; font-size: .88rem; }
+.readout li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 3px 0; border-top: 1px solid #d9d5cd; }
+.readout .bar { grid-column: 1 / -1; height: 5px; background: #e6e2da; position: relative; }
+.readout .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.readout .bar b { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--mark); }
+.readout .jelas { font-weight: 700; }
+
+/* where to look */
+.summary { font-size: 1.05rem; max-width: 75ch; }
+.tablewrap { overflow-x: auto; }
+.heat { border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.heat th, .heat td { border: 1px solid var(--ink); padding: 0; text-align: center; }
+.heat thead th { padding: 6px 4px; min-width: 52px; }
+.heat thead th span { display: block; height: 14px; border: 1px solid var(--ink); margin: 4px 6px 0; }
+.heat tbody th { text-align: left; padding: 6px 10px; white-space: nowrap; font-weight: 600; }
+.heat td { width: 56px; height: 38px; position: relative; }
+.heat td.ok::after { content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--mark); }
+
+/* quiz */
+.qmeta { color: var(--muted); margin: 0 0 8px; }
+.qtiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.qtiles figure { margin: 0; }
+.qtiles canvas { width: 100%; height: auto; border: 1px solid var(--ink); display: block; }
+.qtiles figcaption { font-size: .85rem; margin-top: 3px; }
+.answers { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.answers button:disabled { cursor: default; opacity: .55; }
+.answers button.dipilih:disabled { opacity: 1; }
+.feedback { min-height: 3em; max-width: 75ch; }
+.feedback b.benar { color: #2f6b1f; } .feedback b.salah { color: var(--mark); }
+.score { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+.how { max-width: 75ch; padding-left: 1.2em; }
+.how li { margin-bottom: .4em; }
+.credits { color: var(--muted); font-size: .9rem; max-width: 80ch; }
+
+/* watermark */
+.wm {
+  position: fixed; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px;
+  background: var(--paper); border: 1px solid var(--ink); padding: 4px 10px 4px 6px;
+  color: var(--ink); text-decoration: none; font: 600 13px/1 Georgia, serif; z-index: 5;
+}
+
+@media (max-width: 860px) {
+  .sim { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
+  .qtiles { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .readout { font-size: .8rem; }
+  .wm { position: static; margin: 16px 20px 24px auto; width: max-content; }
+}
